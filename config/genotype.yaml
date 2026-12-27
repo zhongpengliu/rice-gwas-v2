@@ -1,0 +1,42 @@
+# 比例均为 0–1。min/max 包含等号，*_above 仅在严格超过时触发。
+calls:
+  min_dp: 3
+  min_gq: 10
+  missing_quality: keep_and_report
+  half_missing_gt: mask
+# 用于样本评估的核心位点与最后用于关联的位点分开定义。
+core:
+  max_missing: 0.10
+  min_maf: 0.05
+sample_review:
+  note_missing_above: 0.10
+  hold_missing_above: 0.20
+  hold_het_above: 0.40
+  review_low_background_het_above: 0.30
+  # 共同有效位点同时满足绝对与相对门槛才评价配对。微型演示独立调整。
+  min_pair_calls: 100
+  min_pair_fraction: 0.70
+  pair_min_concordance: 0.995
+  priority_min_concordance: 0.999
+sites:
+  max_missing: 0.10
+  max_group_missing: 0.20
+  min_maf: 0.05
+  min_smaller_homozygote_count: 3
+  max_het: 0.10
+  low_frequency_min_maf: 0.01
+  low_frequency_min_mac: 20
+population:
+  seed: 2026
+  pca_compute: 10
+  pca_use: 4
+  k_values: [2, 3, 4, 5, 6]
+  min_ancestry: 0.60
+  ld_max_kb: 500
+  sparse_max_snps: 30000
+# PLINK 的窗口和步长按 SNP 数，LD 阈值用 r²。
+pruning:
+  core:   {window: 50,  step: 10, r2: 0.20}
+  sparse: {window: 100, step: 50, r2: 0.10}
+  dense:  {window: 100, step: 50, r2: 0.30}
+  meff:   {window: 50,  step: 10, r2: 0.50}
