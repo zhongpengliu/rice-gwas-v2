@@ -36,3 +36,9 @@ __pycache__/
 *.bed
 *.bim
 *.fam
+project.local.yaml
+*.xlsx
+*.fai
+*.fa
+*.tbi
+*.csi
