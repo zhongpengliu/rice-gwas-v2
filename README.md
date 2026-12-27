@@ -9,6 +9,7 @@
 | [01 软件管理](01_software/README.md) | 版本、来源和运行环境是否符合声明？ |
 | [02 输入整理](workflow/02_inputs/README.md) | 每份材料、变异和测量列能否与来源对应？ |
 | [03 基因型质控](workflow/03_genotype_qc/README.md) | 哪些材料与位点能进入主面板，复核依据能否追溯？ |
+| [04 表型质控](workflow/04_phenotype_qc/README.md) | 每个值是什么，能否估计，允许进入哪一类分析？ |
 
 第一次试用从 02 的模拟数据开始。下列软件说明列出完整环境所需的配套材料。
 

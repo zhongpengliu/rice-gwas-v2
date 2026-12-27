@@ -1,0 +1,27 @@
+# 只规定方法。原始列、缺失标记、零值、单位与方向由研究自己的 traits.tsv 逐列给出。
+observations:
+  trait_type: continuous
+  unknown_token: hold_trait
+  unknown_unit: hold_trait
+single_environment:
+  max_missing: 0.25
+  min_distinct: 20
+  max_group_r2: 0.15
+multi_environment:
+  estimator: REML
+  environment: random  # 若研究设计预先指定固定环境，可用 fixed
+  min_overlap: 30
+  min_repeat_fraction: 0.50
+  min_h2: 0.50
+  min_mean_correlation: 0.15
+# 多环境最低有效材料数需按研究单独声明。旧研究的绝对人数不作为通用参数。
+diagnostics:
+  min_serial_run: 5
+  tail_mad: 6.0
+  min_adjacent_extremes: 2
+  duplicate_fraction: 0.95
+  reciprocal_tolerance: 0.005
+# 选填，键为原列名。例  Height: {min: 0, max: 250, unit: cm, action: REVIEW, source: protocol}
+ranges: {}
+# 选填，每项定义 ratio, numerator, denominator, tolerance, source 五个字段。tolerance 为绝对误差。
+ratios: []
