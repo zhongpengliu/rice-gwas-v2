@@ -19,7 +19,7 @@ def config(path,data):
     path.write_text(yaml.safe_dump(data,sort_keys=False,allow_unicode=True),encoding="utf8")
 
 
-def example(root,n=67,k=3,m=70,seed=312,kind="vcf",fmt="tsv",groups=3,quality=True,exceptions=False,design=None):
+def example(root,n=67,k=3,m=70,seed=312,kind="vcf",fmt="tsv",groups=3,quality=True,exceptions=False,design=None,names_override=None):
     """任意目标染色体数、样本数、表头和 ID 顺序，额外序列无变异。"""
     rng=np.random.default_rng(seed)
     ref=root/"references/refA"
@@ -36,7 +36,9 @@ def example(root,n=67,k=3,m=70,seed=312,kind="vcf",fmt="tsv",groups=3,quality=Tr
     (ref/"chromosomes.tsv").write_text("".join(f"{c}\t{i}\n" for i,c in enumerate(names,1)))
     config(ref/"reference.yaml",dict(reference_id="refA",assembly="Demo-1",nuclear_chromosomes=k,
                                      fasta=fa.name,fai=fa.name+".fai",chromosome_map="chromosomes.tsv"))
-    ids=["001","1",*[f"P{i:04}" for i in range(2,n)]]
+    ids=names_override if names_override is not None else ["001","1",*[f"P{i:04}" for i in range(2,n)]]
+    if len(ids)!=n or len(set(ids))!=n:
+        raise ValueError("模拟编号错误")
     gtfile=p/"raw"/("a.bcf" if kind=="bcf" else "a.vcf.gz")
     aliases={f"ctg{i+1}":name for i,name in enumerate(names)}
     header=pysam.VariantHeader()
