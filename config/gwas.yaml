@@ -1,0 +1,31 @@
+# 主检验按原面板位点数和同角色事先声明的性状数校正。不得看见结果后缩小分母。
+scan:
+  primary_model: gemma_lmm
+  seed: 2026
+  alpha: 0.05
+  gemma_max_missing: 0.25
+  gemma_min_maf: 0.01
+  min_observed: 30
+regions:
+  seed_pad_bp: 100000
+  merge_gap_bp: 200000
+  max_window_bp: 500000
+  max_snps: 8000
+  samechr_high_ld_r2: 0.30
+  high_missing_note: 0.10
+  conditional_pad_bp: 500000
+finemapping:
+  input_mode: matched
+  solver: profile
+  method: MLE
+  effects: 5
+  coverage: 0.95
+  purity: 0.50
+  meansq: 1.0
+  min_maf: 0.01
+secondary:
+  blupmrllm_lod: 3
+  blupmrllm_radius_kb: 20
+  interaction_screen_p: 1.0e-5
+  interaction_fdr: 0.05
+  interaction_pad_bp: 100000

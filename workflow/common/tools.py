@@ -10,7 +10,7 @@ def tool(environment,argv,folder,log):
         raise ValueError("请用锁定的 analysis 环境运行")
     pixi=Path.home()/".pixi/bin/pixi"
     command=[pixi,"run","--manifest-path",software/"pixi.toml","--as-is","--offline","--no-config",
-             "--clean-env","-e",environment,"bash","-c",'cd "$1" && shift && exec "$@"',"run",folder,*argv]
+             "--clean-env","-e",environment,Path(sys.prefix)/"bin/bash","-c",'cd "$1" && shift && exec "$@"',"run",folder,*argv]
     with (folder/log).open("xb") as f:
         result=subprocess.run(list(map(str,command)),stdout=f,stderr=subprocess.STDOUT,cwd=folder)
     if result.returncode:

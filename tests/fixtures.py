@@ -19,7 +19,7 @@ def config(path,data):
     path.write_text(yaml.safe_dump(data,sort_keys=False,allow_unicode=True),encoding="utf8")
 
 
-def example(root,n=67,k=3,m=70,seed=312,kind="vcf",fmt="tsv",groups=3,quality=True,exceptions=False):
+def example(root,n=67,k=3,m=70,seed=312,kind="vcf",fmt="tsv",groups=3,quality=True,exceptions=False,design=None):
     """任意目标染色体数、样本数、表头和 ID 顺序，额外序列无变异。"""
     rng=np.random.default_rng(seed)
     ref=root/"references/refA"
@@ -56,6 +56,8 @@ def example(root,n=67,k=3,m=70,seed=312,kind="vcf",fmt="tsv",groups=3,quality=Tr
                 r=out.new_record(contig=chrom,start=pos-1,alleles=("A","G"))
                 geno=2*rng.binomial(1,rng.uniform(.15,.70),n)
                 geno[rng.random(n)<.025]=1
+                if design is not None:
+                    geno=design[0][:,(c-1)*m+j].copy()
                 if exceptions:
                     geno[1]=geno[0]
                     geno[2]=1
@@ -105,8 +107,10 @@ def example(root,n=67,k=3,m=70,seed=312,kind="vcf",fmt="tsv",groups=3,quality=Tr
            multi_min_observed=max(3,n//2),phenotypes=dict(file=ph.name,worksheet="Data" if fmt=="xlsx" else None,
                                                           header_row=1,id_column="Line")))
     y=truth[m//2]*2.5+rng.normal(size=n)
+    if design is not None:
+        y=design[1]
     rows=[["Line",*[r[0] for r in traits]]]
-    for i in reversed(range(n-1)):
+    for i in reversed(range(n if design is not None else n-1)):
         rows.append([ids[i],y[i]+10,y[i]+rng.normal()+12,y[i]+rng.normal()+17,30+rng.normal(),
                      ["#DIV/0!","3NA4","NA",0,"=1+2"][i%5]])
     rows.append(["PhenoOnly",12,5,6,31,""])

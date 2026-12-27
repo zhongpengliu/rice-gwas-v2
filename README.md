@@ -11,6 +11,7 @@
 | [03 基因型质控](workflow/03_genotype_qc/README.md) | 哪些材料与位点能进入主面板，复核依据能否追溯？ |
 | [04 表型质控](workflow/04_phenotype_qc/README.md) | 每个值是什么，能否估计，允许进入哪一类分析？ |
 | [05 群体结构](workflow/05_population/README.md) | 亲缘、协变量、祖源和 LD 是否属于同一组材料？ |
+| [06 关联与定位](workflow/06_gwas/README.md) | 在统一样本、模型和校正范围下，哪些关联得到支持？ |
 
 第一次试用从 02 的模拟数据开始。下列软件说明列出完整环境所需的配套材料。
 
