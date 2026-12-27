@@ -10,6 +10,7 @@
 | [02 输入整理](workflow/02_inputs/README.md) | 每份材料、变异和测量列能否与来源对应？ |
 | [03 基因型质控](workflow/03_genotype_qc/README.md) | 哪些材料与位点能进入主面板，复核依据能否追溯？ |
 | [04 表型质控](workflow/04_phenotype_qc/README.md) | 每个值是什么，能否估计，允许进入哪一类分析？ |
+| [05 群体结构](workflow/05_population/README.md) | 亲缘、协变量、祖源和 LD 是否属于同一组材料？ |
 
 第一次试用从 02 的模拟数据开始。下列软件说明列出完整环境所需的配套材料。
 
