@@ -1,0 +1,362 @@
+[workspace]
+name = "rice-gwas-v2"
+requires-pixi = "==0.82.0"
+version = "2.0.2"
+channels = ["conda-forge", "bioconda"]
+platforms = [{ name = "rice-linux", platform = "linux-64", glibc = "2.28", linux = "4.18" }]
+
+# 按用途分开锁定，不共用求解组。每项验收单独运行。
+[environments]
+workflow = { features = ["workflow"], no-default-feature = true }
+analysis = { features = ["analysis"], no-default-feature = true }
+genotype = { features = ["genotype"], no-default-feature = true }
+gwas = { features = ["gwas"], no-default-feature = true }
+rmvp = { features = ["rmvp"], no-default-feature = true }
+mrmlm = { features = ["mrmlm"], no-default-feature = true }
+gapit = { features = ["gapit"], no-default-feature = true }
+remmax = { features = ["remmax"], no-default-feature = true }
+annotation = { features = ["annotation"], no-default-feature = true }
+ricepilaf = { features = ["ricepilaf"], no-default-feature = true }
+
+[feature.workflow.dependencies]
+python = "==3.11.15"
+snakemake = "==8.18.2"
+snakemake-executor-plugin-cluster-generic = "==1.0.9"
+snakemake-interface-common = "==1.23.0"
+snakemake-interface-executor-plugins = "==9.4.0"
+snakemake-interface-report-plugins = "==1.3.0"
+snakemake-interface-storage-plugins = "==3.5.0"
+git = "==2.56.1"
+bash = "==5.3"
+coreutils = "==9.13"
+gawk = "==5.4.2"
+sed = "==4.10"
+grep = "==3.12"
+tar = "==1.35"
+gzip = "==1.15"
+findutils = "==4.10.0"
+which = "==2.25"
+perl = "==5.32.1"
+diffutils = "==3.12"
+xz = "==5.8.5"
+bzip2 = "==1.0.8"
+unzip = "==6.0"
+zip = "==3.0"
+patch = "==2.8"
+curl = "==8.24.0"
+
+[feature.workflow.activation.env]
+OMP_NUM_THREADS = "1"
+OPENBLAS_NUM_THREADS = "1"
+MKL_NUM_THREADS = "1"
+BLIS_NUM_THREADS = "1"
+NUMEXPR_NUM_THREADS = "1"
+PYTHONNOUSERSITE = "1"
+PYTHONDONTWRITEBYTECODE = "1"
+
+[feature.workflow.tasks]
+check = "python -I -B checks/check_python.py workflow"
+
+[feature.analysis]
+channels = [{ channel = "./packages/analysis", priority = 10 }, "conda-forge", "bioconda"]
+
+[feature.analysis.dependencies]
+python = "==3.13.2"
+pyyaml = "==6.0.3"
+numpy = "==2.4.2"
+scipy = "==1.17.1"
+pandas = "==3.1.0"
+pysam = "==0.23.3"
+matplotlib-base = "==3.11.2"
+pillow = "==11.3.0"
+openpyxl = "==3.1.5"
+et_xmlfile = "==2.0.0"
+susieinf = "==1.4"
+# LD 只在 genotype 计算。此处负责 SVG 转换与独立的 PDF 读回，避免 zlib 冲突。
+librsvg = { version = "==2.62.4", build = "ha427ee3_0" }
+poppler = { version = "==26.12.0", build = "h85abfc4_2" }
+fontconfig = "==2.18.4"
+coreutils = "==9.13"
+bash = "==5.3"
+
+[feature.analysis.activation.env]
+# 仅启用 Matplotlib 包内字体，禁止首次绘图扫描宿主机字体目录。
+MPL_IGNORE_SYSTEM_FONTS = "1"
+OMP_NUM_THREADS = "1"
+OPENBLAS_NUM_THREADS = "1"
+MKL_NUM_THREADS = "1"
+BLIS_NUM_THREADS = "1"
+NUMEXPR_NUM_THREADS = "1"
+PYTHONNOUSERSITE = "1"
+PYTHONDONTWRITEBYTECODE = "1"
+
+[feature.analysis.tasks]
+check = "python -I -B checks/check_python.py analysis"
+
+[feature.genotype]
+channels = [{ channel = "./packages/genotype", priority = 10 }, "conda-forge", "bioconda"]
+
+[feature.genotype.dependencies]
+bcftools = { version = "==1.19", build = "h8b25389_0" }
+htslib = { version = "==1.19", build = "h81da01d_0" }
+admixture = "==1.3.0"
+perl = "==5.32.1"
+perl-svg = "==2.87"
+which = "==2.25"
+plink = "==1.90b4.6"
+ldblockshow = { version = "==1.40", build = "rice202_genotype_2" }
+poplddecay = "==3.42"
+bash = "==5.3"
+coreutils = "==9.13"
+gawk = "==5.4.2"
+grep = "==3.11"
+sed = "==4.10"
+gzip = "==1.15"
+diffutils = "==3.12"
+
+[feature.genotype.activation.env]
+OMP_NUM_THREADS = "1"
+OPENBLAS_NUM_THREADS = "1"
+MKL_NUM_THREADS = "1"
+BLIS_NUM_THREADS = "1"
+NUMEXPR_NUM_THREADS = "1"
+
+[feature.genotype.tasks]
+check = "bash checks/check_bins.sh genotype"
+
+[feature.gwas]
+channels = [{ channel = "./packages/gwas", priority = 10 }, "conda-forge", "bioconda"]
+
+[feature.gwas.dependencies]
+gemma = { version = "==0.98.5", build = "rice491_gwas_0" }
+plink = "==1.90b7.2"
+emmax = { version = "==20120210", build = "rice202_gwas_2" }
+gwas-magma = "==1.10"
+bash = "==5.3"
+coreutils = "==9.13"
+gawk = "==5.4.2"
+grep = "==3.12"
+sed = "==4.10"
+gzip = "==1.15"
+diffutils = "==3.12"
+
+# 每个染色体任务的数值库固定单线程，避免数值库改变归约顺序。
+[feature.gwas.activation.env]
+OMP_NUM_THREADS = "1"
+OPENBLAS_NUM_THREADS = "1"
+MKL_NUM_THREADS = "1"
+BLIS_NUM_THREADS = "1"
+NUMEXPR_NUM_THREADS = "1"
+
+[feature.gwas.tasks]
+check = "bash checks/check_bins.sh gwas"
+
+[feature.rmvp.dependencies]
+bash = "==5.3"
+coreutils = "==9.13"
+which = "==2.25"
+gawk = "==5.4.2"
+sed = "==4.10"
+r-base = { version = "==4.2.3", build = "h2d83a99_19" }
+r-rmvp = "==1.0.6"
+"r-data.table" = "==1.15.2"
+r-bigmemory = "==4.6.1"
+r-cmplot = "==4.5.1"
+r-ggplot2 = "==3.5.0"
+r-pophelper = "==2.3.1"
+r-rcolorbrewer = "==1.1_3"
+r-lme4 = "==1.1_35.1"
+
+[feature.rmvp.activation]
+scripts = ["r_libs.sh"]
+
+[feature.rmvp.activation.env]
+OMP_NUM_THREADS = "1"
+OPENBLAS_NUM_THREADS = "1"
+MKL_NUM_THREADS = "1"
+BLIS_NUM_THREADS = "1"
+NUMEXPR_NUM_THREADS = "1"
+
+[feature.rmvp.tasks]
+check = "Rscript --vanilla checks/check_r.R rmvp"
+
+[feature.mrmlm]
+channels = [{ channel = "./packages/mrmlm", priority = 10 }, "conda-forge", "bioconda"]
+
+[feature.mrmlm.dependencies]
+bash = "==5.3"
+coreutils = "==9.13"
+which = "==2.25"
+grep = "==3.12"
+gawk = "==5.4.2"
+sed = "==4.10"
+r-base = "==4.3.3"
+r-gaston = "==1.6"
+r-bedmatrix = "==2.0.4"
+"r-data.table" = "==1.17.8"
+r-rcppeigen = "==0.3.4.0.2"
+r-lars = "==1.3"
+r-foreach = "==1.5.2"
+r-sampling = "==2.11"
+r-doparallel = "==1.0.17"
+r-sbl = "==0.1.0"
+r-matrix = "==1.6_5"
+r-mass = "==7.3_60.0.1"
+r-uuid = "==1.2_1"
+"r-bigmemory.sri" = "==0.1.8"
+r-rcppparallel = "==5.1.9"
+r-rcpp = "==1.1.2"
+r-bh = "==1.90.0_1"
+r-ncvreg = "==3.16.0"
+r-coin = "==1.4_6"
+r-bigmemory = "==4.6.6"
+r-abess = "==0.4.10"
+r-mrmlm = "==5.1.1"
+
+[feature.mrmlm.activation]
+scripts = ["r_libs.sh"]
+
+[feature.mrmlm.activation.env]
+OMP_NUM_THREADS = "1"
+OPENBLAS_NUM_THREADS = "1"
+MKL_NUM_THREADS = "1"
+BLIS_NUM_THREADS = "1"
+NUMEXPR_NUM_THREADS = "1"
+
+[feature.mrmlm.tasks]
+check = "Rscript --vanilla checks/check_r.R mrmlm"
+
+[feature.gapit]
+channels = [{ channel = "./packages/gapit", priority = 10 }, "conda-forge", "bioconda"]
+
+[feature.gapit.dependencies]
+bash = "==5.3"
+coreutils = "==9.13"
+which = "==2.25"
+grep = "==3.12"
+gawk = "==5.4.2"
+sed = "==4.10"
+r-base = "==4.4.3"
+r-bedmatrix = "==2.0.4"
+"r-data.table" = "==1.18.6.1"
+r-ape = "==5.8_1"
+r-bigmemory = "==4.6.6"
+r-genetics = "==1.3.8.1.3"
+r-gplots = "==3.3.0"
+r-htmltools = "==0.5.9"
+r-magrittr = "==2.0.5"
+r-lme4 = "==2.0_6"
+r-mass = "==7.3_66"
+bioconductor-multtest = "==2.62.0"
+r-plotly = "==4.12.1"
+r-rcpparmadillo = "==15.6.2_1"
+r-scatterplot3d = "==0.3_45"
+r-snowfall = "==1.84_6.3"
+r-matrix = "==1.7_5"
+r-emmreml = "==3.1"
+r-gapit = "==4.1.0"
+
+[feature.gapit.activation]
+scripts = ["r_libs.sh"]
+
+[feature.gapit.activation.env]
+OMP_NUM_THREADS = "1"
+OPENBLAS_NUM_THREADS = "1"
+MKL_NUM_THREADS = "1"
+BLIS_NUM_THREADS = "1"
+NUMEXPR_NUM_THREADS = "1"
+
+[feature.gapit.tasks]
+check = "Rscript --vanilla checks/check_r.R gapit"
+
+[feature.remmax]
+channels = [{ channel = "./packages/remmax", priority = 10 }, "conda-forge", "bioconda"]
+
+[feature.remmax.dependencies]
+python = "==3.9.23"
+numpy = "==2.0.2"
+scipy = "==1.13.1"
+pandas = "==2.3.1"
+cffi = "==1.17.1"
+pandas-plink = "==2.2.9"
+tqdm = "==4.67.1"
+xarray = "==2024.7.0"
+dask-core = "==2024.8.0"
+dask-expr = "==1.1.10"
+pyarrow = "==21.0.0"
+libgomp = "==16.2.0"
+setuptools = "==80.9.0"
+wheel = "==0.45.1"
+gmat = "==2020.4.9"
+
+[feature.remmax.activation.env]
+OMP_NUM_THREADS = "1"
+OPENBLAS_NUM_THREADS = "1"
+MKL_NUM_THREADS = "1"
+BLIS_NUM_THREADS = "1"
+NUMEXPR_NUM_THREADS = "1"
+PYTHONNOUSERSITE = "1"
+PYTHONDONTWRITEBYTECODE = "1"
+
+[feature.remmax.tasks]
+check = "python -I -B checks/check_python.py remmax"
+
+[feature.annotation]
+channels = [{ channel = "./packages/annotation", priority = 10 }, "conda-forge", "bioconda"]
+
+[feature.annotation.dependencies]
+openjdk = "==21.0.2"
+bcftools = { version = "==1.19", build = "h8b25389_0" }
+htslib = { version = "==1.19", build = "h81da01d_0" }
+zlib = "==1.2.13"
+snpeff = "==5.2a"
+bash = "==5.3"
+coreutils = "==9.13"
+gawk = "==5.4.2"
+grep = "==3.11"
+sed = "==4.10"
+gzip = "==1.15"
+diffutils = "==3.12"
+
+[feature.annotation.activation.env]
+OMP_NUM_THREADS = "1"
+OPENBLAS_NUM_THREADS = "1"
+MKL_NUM_THREADS = "1"
+BLIS_NUM_THREADS = "1"
+NUMEXPR_NUM_THREADS = "1"
+
+[feature.annotation.tasks]
+check = "bash checks/check_bins.sh annotation"
+
+[feature.ricepilaf]
+channels = [{ channel = "./packages/ricepilaf", priority = 10 }, "conda-forge", "bioconda"]
+
+[feature.ricepilaf.dependencies]
+python = "==3.10.22"
+numpy = "==1.26.4"
+pandas = "==1.5.1"
+scipy = "==1.11.2"
+gffutils = "==0.11.1"
+regex = "==2023.8.8"
+dash = "==3.2.0"
+networkx = "==3.2.1"
+setuptools = "==80.10.2"
+flask = "==3.1.3"
+dash-bootstrap-components = "==1.4.1"
+python-dotenv = "==1.0.1"
+requests = "==2.31.0"
+plotly = "==7.2.0"
+pyyaml = "==6.0.4"
+ricepilaf-summary = "==0.0.0+77e12db"
+
+[feature.ricepilaf.activation.env]
+OMP_NUM_THREADS = "1"
+OPENBLAS_NUM_THREADS = "1"
+MKL_NUM_THREADS = "1"
+BLIS_NUM_THREADS = "1"
+NUMEXPR_NUM_THREADS = "1"
+PYTHONNOUSERSITE = "1"
+PYTHONDONTWRITEBYTECODE = "1"
+
+[feature.ricepilaf.tasks]
+check = "python -I -B checks/check_python.py ricepilaf"

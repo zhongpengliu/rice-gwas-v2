@@ -1,0 +1,9 @@
+[workspace]
+requires-pixi = "==0.82.0"
+name = "gwas-private-packaging"
+channels = ["conda-forge"]
+platforms = [{ name = "rice-linux", platform = "linux-64", glibc = "2.28", linux = "4.18" }]
+
+[dependencies]
+python = "==3.11.18"
+patchelf = "==0.19.3"

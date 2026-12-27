@@ -1,0 +1,179 @@
+环境	直接依赖	锁定版本	构建号	包来源	用途
+workflow	python	3.11.15	h8ab3286_2_cpython	conda-forge	Python 解释器与本环境脚本运行
+workflow	snakemake	8.18.2	hdfd78af_0	bioconda	规则依赖、任务执行与错误传递
+workflow	snakemake-executor-plugin-cluster-generic	1.0.9	pyhdfd78af_0	bioconda	通过集群通用接口调用 Slurm
+workflow	snakemake-interface-common	1.23.0	pyhdfd78af_1	bioconda	Snakemake 插件公共接口
+workflow	snakemake-interface-executor-plugins	9.4.0	pyh84498cf_0	bioconda	Snakemake 执行器接口
+workflow	snakemake-interface-report-plugins	1.3.0	pyhd4c3c12_0	bioconda	Snakemake 报告插件接口
+workflow	snakemake-interface-storage-plugins	3.5.0	pyhdfd78af_0	bioconda	Snakemake 存储插件接口
+workflow	git	2.56.1	pl5440hd619e0c_1	conda-forge	版本管理和工作流组件支持
+workflow	bash	5.3	hc8f965d_0	conda-forge	执行明确指定的 Shell 命令和检查
+workflow	coreutils	9.13	hebe6cf0_0	conda-forge	常用文件、文本及路径工具
+workflow	gawk	5.4.2	h3da4d68_0	conda-forge	按列校验 ID、剂量和数值范围
+workflow	sed	4.10	h529d415_1	conda-forge	逐行文本格式处理
+workflow	grep	3.12	hde8df6c_4	conda-forge	检测软件版本和异常日志
+workflow	tar	1.35	h0cb94f2_1	conda-forge	安装资料及交付包归档
+workflow	gzip	1.15	h7cc23a3_0	conda-forge	解压压缩文本和 LD 数值表
+workflow	findutils	4.10.0	h86094a7_1	conda-forge	定位检查对象
+workflow	which	2.25	h171cf75_0	conda-forge	查询外部命令位置
+workflow	perl	5.32.1	10_h7cc23a3_perl5	conda-forge	运行图形脚本及流程辅助脚本
+workflow	diffutils	3.12	h73b1eb8_0	conda-forge	独立比较文本和二进制内容
+workflow	xz	5.8.5	h82af818_0	conda-forge	XZ 压缩与解压
+workflow	bzip2	1.0.8	hda65f42_10	conda-forge	Bzip2 软件包压缩与解压
+workflow	unzip	6.0	hebe6cf0_6	conda-forge	读取 ZIP 归档
+workflow	zip	3.0	h7cc23a3_4	conda-forge	ZIP 归档
+workflow	patch	2.8	h280c20c_1003	conda-forge	源文件差异处理工具
+workflow	curl	8.24.0	h4c5f8ca_0	conda-forge	受控资源获取工具，运行验收不下载研究数据
+analysis	python	3.13.2	hf636f53_101_cp313	conda-forge	Python 解释器与本环境脚本运行
+analysis	pyyaml	6.0.3	py313h2af15c8_4	conda-forge	读取 YAML 格式配置
+analysis	numpy	2.4.2	py313hf6604e3_1	conda-forge	数组、矩阵和数值运算
+analysis	scipy	1.17.1	py313h4b8bb8b_1	conda-forge	统计分布、线性代数及优化
+analysis	pandas	3.1.0	np2py313h4900a6c_0	conda-forge	表格、排序、ID 对齐与数据交接
+analysis	pysam	0.23.3	py313h4b224ce_3	bioconda	独立核实 VCF、BCF 格式和索引定位
+analysis	matplotlib-base	3.11.2	py313he85fb2c_2	conda-forge	统计绘图并提供隔离的 DejaVu 字体
+analysis	pillow	11.3.0	py313ha492abd_3	conda-forge	PNG 读取与像素检查
+analysis	openpyxl	3.1.5	py313heaa19e1_5	conda-forge	Excel 读写
+analysis	et_xmlfile	2.0.0	pyhd8ed1ab_1	conda-forge	Excel 的 XML 输出支持
+analysis	susieinf	1.4	rice491_analysis_0	项目本地渠道	匹配 LD 矩阵的精细定位及后验概率
+analysis	librsvg	2.62.4	ha427ee3_0	conda-forge	rsvg-convert 将 LD 原始 SVG 转成 PNG 和 PDF
+analysis	poppler	26.12.0	h85abfc4_2	conda-forge	pdfinfo、pdftotext、pdftoppm 独立核对 PDF
+analysis	fontconfig	2.18.4	h4db4eae_0	conda-forge	指定字体与缓存，检查字体实际来源
+analysis	coreutils	9.13	hebe6cf0_0	conda-forge	常用文件、文本及路径工具
+analysis	bash	5.3	hc8f965d_0	conda-forge	执行明确指定的 Shell 命令和检查
+genotype	bcftools	1.19	h8b25389_0	bioconda	VCF 和 BCF 转换、查询及独立创建 CSI
+genotype	htslib	1.19	h81da01d_0	bioconda	BGZF 压缩、tabix 建 TBI 及底层变异读取
+genotype	admixture	1.3.0	0	bioconda	估计群体组成与等位基因频率
+genotype	perl	5.32.1	10_h7cc23a3_perl5	conda-forge	运行图形脚本及流程辅助脚本
+genotype	perl-svg	2.87	pl5321hd8ed1ab_0	conda-forge	为 ShowLDSVG 生成原始矢量图
+genotype	which	2.25	h171cf75_0	conda-forge	查询外部命令位置
+genotype	plink	1.90b4.6	rice491_genotype_0	项目本地渠道	LDBlockShow 兼容、格式转换及 PCA
+genotype	ldblockshow	1.40	rice202_genotype_2	项目本地渠道	局部连锁不平衡和区块计算，保留 SVG
+genotype	poplddecay	3.42	rice491_genotype_0	项目本地渠道	连锁不平衡随物理距离的衰减
+genotype	bash	5.3	hc8f965d_0	conda-forge	执行明确指定的 Shell 命令和检查
+genotype	coreutils	9.13	hebe6cf0_0	conda-forge	常用文件、文本及路径工具
+genotype	gawk	5.4.2	h3da4d68_0	conda-forge	按列校验 ID、剂量和数值范围
+genotype	grep	3.11	he2e7a12_2	conda-forge	检测软件版本和异常日志
+genotype	sed	4.10	h529d415_1	conda-forge	逐行文本格式处理
+genotype	gzip	1.15	h7cc23a3_0	conda-forge	解压压缩文本和 LD 数值表
+genotype	diffutils	3.12	h73b1eb8_0	conda-forge	独立比较文本和二进制内容
+gwas	gemma	0.98.5	rice491_gwas_0	项目本地渠道	亲缘矩阵、单标记线性混合模型与条件分析
+gwas	plink	1.90b7.2	rice491_gwas_0	项目本地渠道	通用 GWAS 输入、条件分析和 REMMAX 分型交接
+gwas	emmax	20120210	rice202_gwas_2	项目本地渠道	构建亲缘矩阵及有无协变量的混合模型检验
+gwas	gwas-magma	1.10	rice491_gwas_0	项目本地渠道	MAGMA 基因水平聚合检验，仅供内部使用
+gwas	bash	5.3	hc8f965d_0	conda-forge	执行明确指定的 Shell 命令和检查
+gwas	coreutils	9.13	hebe6cf0_0	conda-forge	常用文件、文本及路径工具
+gwas	gawk	5.4.2	h3da4d68_0	conda-forge	按列校验 ID、剂量和数值范围
+gwas	grep	3.12	hde8df6c_4	conda-forge	检测软件版本和异常日志
+gwas	sed	4.10	h529d415_1	conda-forge	逐行文本格式处理
+gwas	gzip	1.15	h7cc23a3_0	conda-forge	解压压缩文本和 LD 数值表
+gwas	diffutils	3.12	h73b1eb8_0	conda-forge	独立比较文本和二进制内容
+rmvp	bash	5.3	hc8f965d_0	conda-forge	执行明确指定的 Shell 命令和检查
+rmvp	coreutils	9.13	hebe6cf0_0	conda-forge	常用文件、文本及路径工具
+rmvp	which	2.25	h171cf75_0	conda-forge	查询外部命令位置
+rmvp	gawk	5.4.2	h3da4d68_0	conda-forge	按列校验 ID、剂量和数值范围
+rmvp	sed	4.10	h529d415_1	conda-forge	逐行文本格式处理
+rmvp	r-base	4.2.3	h2d83a99_19	conda-forge	R 计算引擎和 Rscript
+rmvp	r-rmvp	1.0.6	r42ha503ecb_2	conda-forge	单标记 MLM 和 FarmCPU
+rmvp	r-data.table	1.15.2	r42h029312a_0	conda-forge	R 表格读取和按键合并
+rmvp	r-bigmemory	4.6.1	r42ha503ecb_2	conda-forge	大矩阵存储和共享
+rmvp	r-cmplot	4.5.1	r42hc72bb7e_0	conda-forge	曼哈顿图及关联结果绘图
+rmvp	r-ggplot2	3.5.0	r42hc72bb7e_0	conda-forge	R 统计图层
+rmvp	r-pophelper	2.3.1	r42hdfd78af_3	bioconda	祖源比例图及结果整理
+rmvp	r-rcolorbrewer	1.1_3	r42h785f33e_2	conda-forge	统计图配色方案
+rmvp	r-lme4	1.1_35.1	r42ha503ecb_1	conda-forge	优先用于后续表型模型验证的固定版本，REML 及随机效应
+mrmlm	bash	5.3	hc8f965d_0	conda-forge	执行明确指定的 Shell 命令和检查
+mrmlm	coreutils	9.13	hebe6cf0_0	conda-forge	常用文件、文本及路径工具
+mrmlm	which	2.25	h171cf75_0	conda-forge	查询外部命令位置
+mrmlm	grep	3.12	h09507ce_2	conda-forge	检测软件版本和异常日志
+mrmlm	gawk	5.4.2	h3da4d68_0	conda-forge	按列校验 ID、剂量和数值范围
+mrmlm	sed	4.10	h529d415_1	conda-forge	逐行文本格式处理
+mrmlm	r-base	4.3.3	h05019bb_23	conda-forge	R 计算引擎和 Rscript
+mrmlm	r-gaston	1.6	r43he245a5f_2	conda-forge	基因型矩阵与混合模型计算
+mrmlm	r-bedmatrix	2.0.4	r43h2b5f3a1_0	conda-forge	按需读取 PLINK 的 BED 文件
+mrmlm	r-data.table	1.17.8	r43h1c8cec4_0	conda-forge	R 表格读取和按键合并
+mrmlm	r-rcppeigen	0.3.4.0.2	r43hb79369c_0	conda-forge	供 Rcpp 调用的 Eigen 线性代数头文件
+mrmlm	r-lars	1.3	r43hc4980d5_3	conda-forge	最小角回归
+mrmlm	r-foreach	1.5.2	r43hc72bb7e_3	conda-forge	并行循环接口
+mrmlm	r-sampling	2.11	r43h54b55ab_0	conda-forge	概率抽样辅助
+mrmlm	r-doparallel	1.0.17	r43hc72bb7e_3	conda-forge	R 并行后端注册
+mrmlm	r-sbl	0.1.0	r43hc72bb7e_1	conda-forge	稀疏贝叶斯学习依赖
+mrmlm	r-matrix	1.6_5	r43he966344_1	conda-forge	稠密与稀疏矩阵计算
+mrmlm	r-mass	7.3_60.0.1	r43hb1dbf0f_1	conda-forge	常用统计方法和矩阵运算
+mrmlm	r-uuid	1.2_1	r43hdb488b9_0	conda-forge	共享对象唯一标识符
+mrmlm	r-bigmemory.sri	0.1.8	r43hc72bb7e_1	conda-forge	bigmemory 多进程共享接口
+mrmlm	r-rcppparallel	5.1.9	r43h93ab643_1	conda-forge	Rcpp 并行计算接口
+mrmlm	r-rcpp	1.1.2	rice491_mrmlm_0	项目本地渠道	R 与 C++ 接口
+mrmlm	r-bh	1.90.0_1	rice491_mrmlm_0	项目本地渠道	Boost 头文件
+mrmlm	r-ncvreg	3.16.0	rice491_mrmlm_0	项目本地渠道	带非凸惩罚的回归
+mrmlm	r-coin	1.4_6	rice491_mrmlm_0	项目本地渠道	条件推断和置换检验依赖
+mrmlm	r-bigmemory	4.6.6	rice491_mrmlm_0	项目本地渠道	大矩阵存储和共享
+mrmlm	r-abess	0.4.10	rice491_mrmlm_0	项目本地渠道	最优子集选择
+mrmlm	r-mrmlm	5.1.1	rice491_mrmlm_0	项目本地渠道	多位点模型和 BLUPmrMLM
+gapit	bash	5.3	hc8f965d_0	conda-forge	执行明确指定的 Shell 命令和检查
+gapit	coreutils	9.13	hebe6cf0_0	conda-forge	常用文件、文本及路径工具
+gapit	which	2.25	h171cf75_0	conda-forge	查询外部命令位置
+gapit	grep	3.12	h09507ce_2	conda-forge	检测软件版本和异常日志
+gapit	gawk	5.4.2	h3da4d68_0	conda-forge	按列校验 ID、剂量和数值范围
+gapit	sed	4.10	h529d415_1	conda-forge	逐行文本格式处理
+gapit	r-base	4.4.3	hd767689_13	conda-forge	R 计算引擎和 Rscript
+gapit	r-bedmatrix	2.0.4	r44h54b55ab_2	conda-forge	按需读取 PLINK 的 BED 文件
+gapit	r-data.table	1.18.6.1	r44hbd9402d_0	conda-forge	R 表格读取和按键合并
+gapit	r-ape	5.8_1	r44h3704496_2	conda-forge	系统发育和遗传距离辅助
+gapit	r-bigmemory	4.6.6	r44h3697838_0	conda-forge	大矩阵存储和共享
+gapit	r-genetics	1.3.8.1.3	r44hc72bb7e_4	conda-forge	遗传数据统计辅助
+gapit	r-gplots	3.3.0	r44hc72bb7e_0	conda-forge	附加统计绘图
+gapit	r-htmltools	0.5.9	r44h3697838_0	conda-forge	HTML 输出辅助
+gapit	r-magrittr	2.0.5	r44h54b55ab_0	conda-forge	R 管道操作
+gapit	r-lme4	2.0_6	r44h3697838_0	conda-forge	GAPIT 依赖与兼容性复核，禁在同一批次混用
+gapit	r-mass	7.3_66	r44h54b55ab_0	conda-forge	常用统计方法和矩阵运算
+gapit	bioconductor-multtest	2.62.0	r44h3df3fcb_1	bioconda	多重检验工具
+gapit	r-plotly	4.12.1	r44hc72bb7e_0	conda-forge	R 交互图形依赖
+gapit	r-rcpparmadillo	15.6.2_1	r44h1fcd065_0	conda-forge	R 与 Armadillo 线性代数接口
+gapit	r-scatterplot3d	0.3_45	r44h785f33e_0	conda-forge	三维散点图
+gapit	r-snowfall	1.84_6.3	r44hc72bb7e_2	conda-forge	并行计算兼容接口
+gapit	r-matrix	1.7_5	r44h0e4624f_0	conda-forge	稠密与稀疏矩阵计算
+gapit	r-emmreml	3.1	rice491_gapit_0	项目本地渠道	方差分量估计辅助
+gapit	r-gapit	4.1.0	rice491_gapit_0	项目本地渠道	GAPIT 的 BLINK 与 MLMM
+remmax	python	3.9.23	hc30ae73_0_cpython	conda-forge	Python 解释器与本环境脚本运行
+remmax	numpy	2.0.2	py39h9cb892a_1	conda-forge	数组、矩阵和数值运算
+remmax	scipy	1.13.1	py39haf93ffa_0	conda-forge	统计分布、线性代数及优化
+remmax	pandas	2.3.1	py39h1b6b32d_0	conda-forge	表格、排序、ID 对齐与数据交接
+remmax	cffi	1.17.1	py39h15c3d72_0	conda-forge	Python 调用编译扩展
+remmax	pandas-plink	2.2.9	py39hb9d737c_1	conda-forge	Python 读取 PLINK 三件套
+remmax	tqdm	4.67.1	pyhd8ed1ab_1	conda-forge	计算进度显示
+remmax	xarray	2024.7.0	pyhd8ed1ab_0	conda-forge	带标签多维数组
+remmax	dask-core	2024.8.0	pyhd8ed1ab_0	conda-forge	分块数组与延迟执行
+remmax	dask-expr	1.1.10	pyhd8ed1ab_0	conda-forge	分块数据表达式
+remmax	pyarrow	21.0.0	py39hf3d152e_0	conda-forge	列式数据和类型转换
+remmax	libgomp	16.2.0	he0feb66_10	conda-forge	GNU OpenMP 运行库
+remmax	setuptools	80.9.0	pyhff2d567_0	conda-forge	运行依赖与 Python 包元数据
+remmax	wheel	0.45.1	pyhd8ed1ab_1	conda-forge	Python wheel 格式支持
+remmax	gmat	2020.4.9	rice491_remmax_0	项目本地渠道	REMMAX 互作计算和编译扩展
+annotation	openjdk	21.0.2	h2a087ef_1	conda-forge	运行 SnpEff 的 Java 虚拟机
+annotation	bcftools	1.19	h8b25389_0	bioconda	VCF 和 BCF 转换、查询及独立创建 CSI
+annotation	htslib	1.19	h81da01d_0	bioconda	BGZF 压缩、tabix 建 TBI 及底层变异读取
+annotation	zlib	1.2.13	h4ab18f5_6	conda-forge	压缩与解压兼容库
+annotation	snpeff	5.2a	rice491_annotation_0	项目本地渠道	基于配套序列和注释预测变异后果
+annotation	bash	5.3	hc8f965d_0	conda-forge	执行明确指定的 Shell 命令和检查
+annotation	coreutils	9.13	hebe6cf0_0	conda-forge	常用文件、文本及路径工具
+annotation	gawk	5.4.2	h3da4d68_0	conda-forge	按列校验 ID、剂量和数值范围
+annotation	grep	3.11	he2e7a12_2	conda-forge	检测软件版本和异常日志
+annotation	sed	4.10	h529d415_1	conda-forge	逐行文本格式处理
+annotation	gzip	1.15	h7cc23a3_0	conda-forge	解压压缩文本和 LD 数值表
+annotation	diffutils	3.12	h73b1eb8_0	conda-forge	独立比较文本和二进制内容
+ricepilaf	python	3.10.22	h267e890_0_cpython	conda-forge	Python 解释器与本环境脚本运行
+ricepilaf	numpy	1.26.4	py310hb13e2d6_0	conda-forge	数组、矩阵和数值运算
+ricepilaf	pandas	1.5.1	py310h769672d_1	conda-forge	表格、排序、ID 对齐与数据交接
+ricepilaf	scipy	1.11.2	py310hb13e2d6_1	conda-forge	统计分布、线性代数及优化
+ricepilaf	gffutils	0.11.1	pyh7cba7a3_0	bioconda	按注释数据库查询基因
+ricepilaf	regex	2023.8.8	py310h2372a71_1	conda-forge	扩展正则表达式
+ricepilaf	dash	3.2.0	pyhd8ed1ab_0	conda-forge	RicePilaf 回调导入与应用依赖
+ricepilaf	networkx	3.2.1	pyhd8ed1ab_0	conda-forge	基因网络结构计算
+ricepilaf	setuptools	80.10.2	pyh332efcf_0	conda-forge	运行依赖与 Python 包元数据
+ricepilaf	flask	3.1.3	pyhcf101f3_1	conda-forge	Dash 的 Web 框架依赖
+ricepilaf	dash-bootstrap-components	1.4.1	pyhd8ed1ab_0	conda-forge	RicePilaf 界面组件导入依赖
+ricepilaf	python-dotenv	1.0.1	pyhd8ed1ab_1	conda-forge	上游回调配置解析
+ricepilaf	requests	2.31.0	pyhd8ed1ab_0	conda-forge	回调模块的 HTTP 依赖，验收只查询本地库
+ricepilaf	plotly	7.2.0	rice491_ricepilaf_0	项目本地渠道	Python 图形模块与回调兼容依赖
+ricepilaf	pyyaml	6.0.4	rice491_ricepilaf_0	项目本地渠道	读取 YAML 格式配置
+ricepilaf	ricepilaf-summary	0.0.0+77e12db	rice491_ricepilaf_0	项目本地渠道	RicePilaf 77e12db 的本地基因证据汇总接口
