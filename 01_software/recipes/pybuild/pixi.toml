@@ -11,3 +11,11 @@ wheel = "==0.45.1"
 cffi = "==1.17.1"
 gcc_linux-64 = "==14.4.0"
 patchelf = "==0.19.3"
+
+# 编译脚本和 R 的基本命令也从本环境提供。
+bash = "==5.3"
+coreutils = "==9.13"
+tar = "==1.35"
+gzip = "==1.15"
+grep = { version = "==3.12", build = "h09507ce_2" }
+sed = "==4.10"

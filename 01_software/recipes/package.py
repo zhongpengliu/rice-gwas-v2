@@ -32,7 +32,7 @@ def rpath(binary, path):
     subprocess.run(["patchelf", "--set-rpath", path, binary], check=True)
 
 
-def build(env, name, version, depends, stage, revision=0):
+def build(env, name, version, depends, stage, revision=0, series="rice202"):
     """stage 只向临时包根目录放文件。输出同名时拒绝重建。"""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("package", nargs="?")
@@ -44,7 +44,7 @@ def build(env, name, version, depends, stage, revision=0):
         revision = selected
     out = ROOT / "channel" / env / "linux-64"
     out.mkdir(parents=True, exist_ok=True)
-    tag = f"rice202_{env}_{revision}"
+    tag = f"{series}_{env}_{revision}"
     archive = out / f"{name}-{version}-{tag}.tar.bz2"
     if archive.exists():
         raise FileExistsError(archive)

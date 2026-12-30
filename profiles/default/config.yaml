@@ -1,0 +1,123 @@
+# 每一步只填一次核数。并发作业上限与每个作业所用核数分别设置。
+__use_yte__: true
+__variables__:
+  parallel_jobs: 2
+  threads:
+    post_functional: 12
+    post_prioritize: 5
+    post_haplotype: 21
+    post_correction: 1
+    post_robustness: 4
+    post_delivery: 40
+    post_magma: 64
+    post_consensus: 4
+    post_finemap: 5
+    gwas_design: 1
+    gwas_scan: 4
+    gwas_report: 2
+    gwas_emmax: 2
+    gwas_conditional: 2
+    gwas_loco: 4
+    gwas_groups: 3
+    gwas_blink: 2
+    gwas_mlmm: 2
+    gwas_pcs: 4
+    gwas_rmvp_mlm: 2
+    gwas_emmax_k: 2
+    gwas_farmcpu: 2
+    gwas_blupmrmlm: 2
+    gwas_remmax: 2
+    gwas_bpea: 2
+    input_reference: 1
+    input_panel: 1
+    input_traits: 1
+    input_match: 1
+    qc_calls: 12
+    qc_samples: 12
+    qc_select: 1
+    qc_sites: 24
+    qc_export: 2
+    pheno_clean: 1
+    pheno_assess: 2
+    pheno_estimate: 4
+    pheno_export: 1
+    pop_prune: 2
+    pop_pca: 4
+    pop_kinship: 4
+    pop_ancestry: 4
+    pop_ld: 1
+    input_annotations: 1
+    pop_hd_panel: 2
+    pop_sparse_panel: 2
+    pop_meff: 2
+    pop_rmvp_shared: 4
+    pop_emmax_shared: 4
+
+# 预览与执行使用同一计算上限。Slurm 按当前步骤的 threads 分配核数。
+executor: cluster-generic
+jobs: ?parallel_jobs
+cores: ?parallel_jobs * max(threads.values())
+set-threads: ?threads
+cluster-generic-submit-cmd: >-
+  sbatch --parsable
+  --job-name=rice.{rule} --cpus-per-task={threads}
+  --mem={resources.mem_mb}M --time={resources.runtime}
+  --output={params.logfile:q}
+cluster-generic-status-cmd: python -I -B profiles/default/status.py
+cluster-generic-cancel-cmd: scancel
+seconds-between-status-checks: 5
+latency-wait: 60
+keep-incomplete: true
+scheduler: greedy
+
+# 每个作业的总内存（MB）和时限（分钟）。
+set-resources:
+  input_reference: {mem_mb: 4096, runtime: 60}
+  input_panel: {mem_mb: 8192, runtime: 360}
+  input_traits: {mem_mb: 4096, runtime: 60}
+  input_match: {mem_mb: 4096, runtime: 120}
+  qc_calls: {mem_mb: 12288, runtime: 360}
+  qc_samples: {mem_mb: 32768, runtime: 240}
+  qc_select: {mem_mb: 2048, runtime: 15}
+  qc_sites: {mem_mb: 16384, runtime: 240}
+  qc_export: {mem_mb: 16384, runtime: 360}
+  pheno_clean: {mem_mb: 4096, runtime: 15}
+  pheno_assess: {mem_mb: 8192, runtime: 30}
+  pheno_estimate: {mem_mb: 16384, runtime: 60}
+  pheno_export: {mem_mb: 4096, runtime: 15}
+  pop_prune: {mem_mb: 8192, runtime: 120}
+  pop_pca: {mem_mb: 8192, runtime: 120}
+  pop_kinship: {mem_mb: 16384, runtime: 360}
+  pop_ancestry: {mem_mb: 8192, runtime: 1440}
+  pop_ld: {mem_mb: 16384, runtime: 1440}
+  input_annotations: {mem_mb: 8192, runtime: 90}
+  pop_hd_panel: {mem_mb: 12288, runtime: 180}
+  pop_sparse_panel: {mem_mb: 12288, runtime: 180}
+  pop_meff: {mem_mb: 8192, runtime: 120}
+  pop_rmvp_shared: {mem_mb: 16384, runtime: 480}
+  pop_emmax_shared: {mem_mb: 12288, runtime: 480}
+  gwas_design: {mem_mb: 8192, runtime: 60}
+  gwas_scan: {mem_mb: 16384, runtime: 1440}
+  gwas_report: {mem_mb: 16384, runtime: 240}
+  gwas_emmax: {mem_mb: 24576, runtime: 1440}
+  gwas_conditional: {mem_mb: 16384, runtime: 720}
+  gwas_loco: {mem_mb: 24576, runtime: 1440}
+  gwas_groups: {mem_mb: 24576, runtime: 1440}
+  gwas_blink: {mem_mb: 49152, runtime: 1440}
+  gwas_mlmm: {mem_mb: 49152, runtime: 2880}
+  gwas_pcs: {mem_mb: 16384, runtime: 2880}
+  gwas_rmvp_mlm: {mem_mb: 32768, runtime: 1440}
+  gwas_emmax_k: {mem_mb: 24576, runtime: 1440}
+  gwas_farmcpu: {mem_mb: 49152, runtime: 2880}
+  gwas_blupmrmlm: {mem_mb: 32768, runtime: 1440}
+  gwas_remmax: {mem_mb: 32768, runtime: 2880}
+  gwas_bpea: {mem_mb: 16384, runtime: 720}
+  post_functional: {mem_mb: 32768, runtime: 720}
+  post_prioritize: {mem_mb: 16384, runtime: 480}
+  post_haplotype: {mem_mb: 32768, runtime: 1440}
+  post_correction: {mem_mb: 4096, runtime: 60}
+  post_robustness: {mem_mb: 16384, runtime: 360}
+  post_delivery: {mem_mb: 98304, runtime: 720}
+  post_magma: {mem_mb: 98304, runtime: 720}
+  post_consensus: {mem_mb: 32768, runtime: 1440}
+  post_finemap: {mem_mb: 65536, runtime: 2880}

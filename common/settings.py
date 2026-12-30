@@ -70,3 +70,17 @@ def integer(x):
 
 def positive(x):
     return integer(x) and x > 0
+
+
+def embedded(path):
+    """沿用交接报告内已登记的实际 YAML，不能用当前目录的默认值替代历史参数。"""
+    parts = path.read_text(encoding="utf8").split("\n~~~yaml\n")
+    if len(parts)!=2 or "\n~~~" not in parts[1]:
+        raise ValueError(f"没有唯一的实际参数块 {path}")
+    try:
+        result = yaml.load(parts[1].split("\n~~~",1)[0], Loader=StrictLoader)
+    except yaml.YAMLError as exc:
+        raise ValueError(f"实际参数格式无效 {path}") from exc
+    if type(result) is not dict:
+        raise ValueError(f"参数格式无效 {path}")
+    return result

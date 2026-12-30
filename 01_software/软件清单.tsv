@@ -58,6 +58,7 @@ genotype	gzip	1.15	h7cc23a3_0	conda-forge	解压压缩文本和 LD 数值表
 genotype	diffutils	3.12	h73b1eb8_0	conda-forge	独立比较文本和二进制内容
 gwas	gemma	0.98.5	rice491_gwas_0	项目本地渠道	亲缘矩阵、单标记线性混合模型与条件分析
 gwas	plink	1.90b7.2	rice491_gwas_0	项目本地渠道	通用 GWAS 输入、条件分析和 REMMAX 分型交接
+gwas	bpea	0.1.0	rice500_gwas_0	项目本地渠道	基于连锁不平衡划定区间及报告基因重叠（可选分析）
 gwas	emmax	20120210	rice202_gwas_2	项目本地渠道	构建亲缘矩阵及有无协变量的混合模型检验
 gwas	gwas-magma	1.10	rice491_gwas_0	项目本地渠道	MAGMA 基因水平聚合检验，仅供内部使用
 gwas	bash	5.3	hc8f965d_0	conda-forge	执行明确指定的 Shell 命令和检查

@@ -1,0 +1,235 @@
+# 只读已交付的模拟 07B。单步目标 post_robustness，查看 07H_summary131/report.md。
+data_root: /path/to/Trio
+reference: Plant
+panel: Small
+study: NewStudy
+run: r1
+genotype_qc:
+  population_type: selfing_diploid
+  calls:
+    min_dp: 3
+    min_gq: 10
+    missing_quality: mask
+    half_missing_gt: mask
+    filter_pass_only: true
+    biallelic_snp_only: true
+  core:
+    max_missing: 0.1
+    min_maf: 0.05
+    max_group_missing: 0.2
+    low_background_max_het: 0.05
+  samples:
+    warning_missing: 0.1
+    hold_missing: 0.2
+    review_chr_missing: 0.2
+    min_chr_sites: 100
+    hold_heterozygosity: 0.4
+    review_background_het: 0.3
+    group_mad_multiplier: 3
+    min_group_samples: 20
+    diagnostic_dp: 10
+    diagnostic_gq: 30
+  identity:
+    max_group_missing: 0.1
+    max_group_het: 0.1
+    ld_window: 50
+    ld_step: 10
+    ld_r2: 0.2
+    min_shared_snps: 50
+    min_shared_fraction: 0.8
+    review_concordance: 0.995
+    priority_concordance: 0.999
+  selection:
+    quality:
+      hold_on_03b_hold: true
+      warning_action: keep
+      review_action: keep_flagged
+    similarity:
+      required_scopes:
+      - LD
+      - Core
+      - Shared
+      required_evidence: PRIORITY
+      require_all_pairs: true
+      representative_count: 1
+      nonrepresentative_action: hold
+      incomplete_group_action: review
+    representative:
+      ranking:
+      - Core_Missing: asc
+      - High_Quality_Called: desc
+      - Shared_Missing: asc
+      - Low_Background_Het: asc
+      - Sample_ID: asc
+    manual:
+      allow_evidence: true
+      require_reason: true
+  sites:
+    max_missing: 0.1
+    max_group_missing: 0.2
+    min_group_samples: 20
+    min_maf: 0.05
+    min_homozygotes: 3
+    max_heterozygosity: 0.1
+    sensitivity:
+      max_missing:
+      - 0.05
+      - 0.1
+      - 0.2
+      min_maf:
+      - 0.01
+      - 0.05
+      max_heterozygosity:
+      - 0.05
+      - 0.1
+      - 0.2
+      max_group_missing:
+      - 0.1
+      - 0.2
+      - null
+phenotype_qc:
+  values:
+    plan: null
+    zero_policy: review
+    invalid_value: mask
+    imputation: none
+  columns:
+    use_groups: true
+    max_missing: 0.25
+    min_samples: 50
+    min_unique: 20
+    outlier_mad_z: 3.5
+    review_group_r2: 0.15
+    review_group_missing_gap: 0.2
+    min_serial_run: 5
+  multi_environment:
+    min_environments: 2
+    min_coverage: 0.7
+    min_repeat_fraction: 0.5
+    min_overlap: 30
+    review_correlation: 0.15
+    review_constant_offset: 0.95
+    review_h2: 0.5
+  export:
+    use_panel: true
+    primary_only: true
+    export_sensitivity: true
+population_structure:
+  pruning:
+    window: 50
+    step: 10
+    r2: 0.2
+  pca:
+    components: 10
+  kinship:
+    method: standardized
+    markers: full
+  ancestry:
+    enabled: true
+    k_min: 2
+    k_max: 3
+    cv: 5
+    seeds:
+    - 2026
+    - 2027
+    min_ancestry: 0.6
+  ld_decay:
+    enabled: false
+    max_distance_kb: 500
+    bin_kb: 1
+    by_group: true
+    reference_r2: 0.2
+    min_maf: 0.005
+    max_het: 0.88
+    max_missing: 0.25
+  hd_panel:
+    enabled: true
+    window: 100
+    step: 50
+    r2: 0.3
+  sparse_panel:
+    enabled: true
+    window: 100
+    step: 50
+    r2: 0.1
+    max_snps: 30000
+    seed: 2026
+  meff:
+    enabled: true
+    window: 50
+    step: 10
+    r2: 0.5
+  rmvp_shared:
+    enabled: true
+  emmax_shared:
+    enabled: true
+annotations:
+  enabled: true
+  manifest: annotations_multi.yaml
+gwas:
+  design:
+    role: PRIMARY
+    traits: []
+    pcs: 4
+    min_observed: 30
+    alpha: 0.05
+  scan:
+    max_missing: 0.25
+    min_maf: 0.01
+  report:
+    flank_bp: 100000
+    merge_gap_bp: 200000
+  emmax:
+    enabled: false
+    sxx_check: false
+  conditional:
+    enabled: false
+    window_bp: 500000
+  loco:
+    enabled: false
+  groups:
+    enabled: false
+    pcs: 2
+    min_samples: 30
+  multilocus:
+    markers: dense
+    seed: 2026
+  blink:
+    enabled: false
+  mlmm:
+    enabled: false
+    max_steps: 10
+  pcs:
+    enabled: false
+    counts:
+    - 0
+    - 2
+    - 4
+    - 6
+    - 8
+    - 10
+  rmvp_mlm:
+    enabled: false
+  emmax_k:
+    enabled: false
+  farmcpu:
+    enabled: true
+    genotype_source: panel
+  blupmrmlm:
+    enabled: true
+  remmax:
+    enabled: false
+    imputation: frequency
+    seed: 2026
+    max_iter: 500
+  bpea:
+    enabled: false
+    source_model: rmvp_mlm
+    p1: 1.0e-05
+post_gwas:
+  consensus: {enabled: false, grading: summary}
+  robustness: {enabled: true, strict_r2: 0.80}
+  delivery: {enabled: false, simulation: true}
+runs:
+  07B: summary131r2
+  07H: summary131

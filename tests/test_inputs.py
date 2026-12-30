@@ -12,7 +12,7 @@ import pysam.bcftools
 import yaml
 
 BASE = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(BASE), str(BASE / "02_inputs")]
+sys.path[:0] = [str(BASE), str(BASE / "02_inputs/scripts")]
 import reference, genotype, phenotype, match
 from common.files import records, receive
 

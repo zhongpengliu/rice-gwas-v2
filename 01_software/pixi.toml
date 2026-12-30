@@ -130,6 +130,7 @@ channels = [{ channel = "./packages/gwas", priority = 10 }, "conda-forge", "bioc
 [feature.gwas.dependencies]
 gemma = { version = "==0.98.5", build = "rice491_gwas_0" }
 plink = "==1.90b7.2"
+bpea = { version = "==0.1.0", build = "rice500_gwas_0" }
 emmax = { version = "==20120210", build = "rice202_gwas_2" }
 gwas-magma = "==1.10"
 bash = "==5.3"

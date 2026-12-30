@@ -8,3 +8,7 @@ platforms = [{ name = "rice-linux", platform = "linux-64", glibc = "2.28", linux
 gxx_linux-64 = "==14.4.0"
 zlib = "==1.2.13"
 patchelf = "==0.19.3"
+
+# 编译脚本和 R 的基本命令也从本环境提供。
+bash = "==5.3"
+coreutils = "==9.13"

@@ -540,6 +540,7 @@ environments:
     - url: https://conda.anaconda.org/bioconda/
     packages:
       rice-linux:
+      - conda: @PACKAGES@/gwas/linux-64/bpea-0.1.0-rice500_gwas_0.tar.bz2
       - conda: @PACKAGES@/gwas/linux-64/emmax-20120210-rice202_gwas_2.tar.bz2
       - conda: @PACKAGES@/gwas/linux-64/gemma-0.98.5-rice491_gwas_0.tar.bz2
       - conda: @PACKAGES@/gwas/linux-64/gwas-magma-1.10-rice491_gwas_0.tar.bz2
@@ -1381,6 +1382,14 @@ packages:
   - libzlib
   channel: file://@PACKAGES@/genotype
   size: 100779
+- conda: @PACKAGES@/gwas/linux-64/bpea-0.1.0-rice500_gwas_0.tar.bz2
+  subdir: linux-64
+  sha256: a3c8cabfbe790e6317e1029f4e76e7be6ca66c0abad3b20c9b107b690a4a6b4c
+  depends:
+  - coreutils
+  - __glibc >=2.28
+  channel: file://@PACKAGES@/gwas
+  size: 91552082
 - conda: @PACKAGES@/gwas/linux-64/emmax-20120210-rice202_gwas_2.tar.bz2
   subdir: linux-64
   sha256: 94d178e4e4d8824a7cd9c06c5b15f1a075161eb38c8953420d781bfde8f486c8

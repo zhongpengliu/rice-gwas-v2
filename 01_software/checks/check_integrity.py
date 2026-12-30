@@ -1,5 +1,6 @@
 """发布、迁移时单独执行。核对本地归档、全部登记链接及已安装文件内容，不生成校验清单。"""
 from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import os
 import subprocess
@@ -68,35 +69,49 @@ def check_inventory(prefix, registered):
                 raise ValueError(f"环境内存在未登记文件 {path}")
 
 
+def check_batch(prefix, rows):
+    stats = Counter()
+    for r in rows:
+        f = prefix / r["_path"]
+        if not f.is_relative_to(prefix) or ".." in f.parts:
+            raise ValueError(f"不合法路径 {f}")
+        if r["path_type"] == "softlink":
+            check_link(f, prefix)
+            stats["links"] += 1
+            continue
+        # 二进制和脚本可能由 Pixi 重定位，应使用写入安装路径后的内容值。
+        expected = r.get("sha256_in_prefix") or r.get("sha256")
+        if not expected:
+            raise ValueError(f"缺少实际文件的校验依据 {f}")
+        check_file(f, expected)
+        stats["files"] += 1
+        stats["bytes"] += f.stat().st_size
+    return stats
+
+
 def verify():
-    checked = set()
-    registered = defaultdict(set)
-    counts = defaultdict(Counter)
-    for env, name, item, archive, private, direct in installed():
-        if archive and archive not in checked:
-            check_file(archive, item["sha256"])
-            checked.add(archive)
-        prefix = BASE / ".pixi/envs" / env
-        registered[env].update(item["files"])
-        rows = item["paths_data"]["paths"]
-        if sorted(item["files"]) != sorted(r["_path"] for r in rows):
-            raise ValueError(f"{env}/{name} 路径记录不齐")
-        for r in rows:
-            f = prefix / r["_path"]
-            if not f.is_relative_to(prefix) or ".." in f.parts:
-                raise ValueError(f"不合法路径 {f}")
-            if r["path_type"] == "softlink":
-                check_link(f, prefix)
-                counts[env]["links"] += 1
-                continue
-            # 二进制和脚本可能由 Pixi 重定位，应使用写入安装路径后的内容值。
-            expected = r.get("sha256_in_prefix") or r.get("sha256")
-            if not expected:
-                raise ValueError(f"缺少实际文件的校验依据 {f}")
-            check_file(f, expected)
-            counts[env]["files"] += 1
-            counts[env]["bytes"] += f.stat().st_size
-        counts[env]["packages"] += 1
+    # 分批并发只读，保留原有全量检查。每批的异常在输出任何通过结论前传回。
+    pending = []
+    workers = min(8, os.process_cpu_count() or 1)
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        checked = set()
+        registered = defaultdict(set)
+        counts = defaultdict(Counter)
+        for env, name, item, archive, private, direct in installed():
+            if archive and archive not in checked:
+                check_file(archive, item["sha256"])
+                checked.add(archive)
+            prefix = BASE / ".pixi/envs" / env
+            registered[env].update(item["files"])
+            rows = item["paths_data"]["paths"]
+            if sorted(item["files"]) != sorted(r["_path"] for r in rows):
+                raise ValueError(f"{env}/{name} 路径记录不齐")
+            for start in range(0, len(rows), 100):
+                task = pool.submit(check_batch, prefix, rows[start:start+100])
+                pending.append((env, task))
+            counts[env]["packages"] += 1
+        for env, task in pending:
+            counts[env].update(task.result())
     for env, paths in registered.items():
         check_inventory(BASE / ".pixi/envs" / env, paths)
     print("环境\t包数\t实际文件\t内部链接\t读取字节数\t核对")

@@ -1,95 +1,88 @@
-# 01 软件环境与恢复
+# 01 软件安装和验收 · v5.0.0 M1 修订 2
 
-[返回项目](../README.md) · [软件清单](软件清单.tsv) · [Pixi 配置](pixi.toml) · [专用包构建](recipes/README.md) · [检查脚本](checks/)
+> M2r1 直接使用下方 M1 修订 2 的安装。M2r1 日常启动从项目根目录运行 `source ./activate.sh`。请保留共享安装，不在共享链接上重装。
 
-本模块对应版本 2.0.2。GitHub 仅提供配置、脚本和说明。使用下列安装命令前，请另备 22 个项目专用包及配套渠道。日常使用选择一个明确的环境即可。普通运行禁止隐式更新、临时装包和进入系统 R、Python 或旧项目。换一批符合接口的样本和表型不要求重装环境。不同参考组装和后续业务步骤仍需单独验收。
+本版 01 供项目的所有模块共用。只在新机器或新目录部署时执行安装。
 
-## 1　环境选择
-
-| 环境 | 用途与主要版本 | 直接依赖 | 安装记录 | 专用包 |
-|---|---|---:|---:|---:|
-| workflow | Python 3.11.15，Snakemake 8.18.2，cluster-generic 1.0.9 | 25 | 153 | 0 |
-| analysis | Python 3.13.2，pysam 0.23.3，SuSiE-inf 1.4，librsvg 2.62.4，Poppler 26.12.0 | 16 | 121 | 1 |
-| genotype | BCFtools、HTSlib 1.19，PLINK 1.90b4.6，ADMIXTURE 1.3.0，LDBlockShow 1.40，PopLDdecay 3.42 | 16 | 56 | 3 |
-| gwas | PLINK 1.90b7.2，GEMMA 0.98.5，EMMAX 20120210，MAGMA 1.10 | 11 | 25 | 4 |
-| rmvp | R 4.2.3，rMVP 1.0.6，lme4 1.1-35.1，CMplot 4.5.1 | 14 | 161 | 0 |
-| mrmlm | R 4.3.3，mrMLM 5.1.1，abess 0.4.10，gaston 1.6 | 28 | 139 | 7 |
-| gapit | R 4.4.3，GAPIT 4.1.0，EMMREML 3.1，lme4 2.0-6 | 25 | 215 | 2 |
-| remmax | Python 3.9.23，gmat 2020.4.9 及两个本地扩展 | 15 | 171 | 1 |
-| annotation | OpenJDK 21.0.2，SnpEff 5.2a，BCFtools 和 HTSlib 1.19 | 12 | 100 | 1 |
-| ricepilaf | Python 3.10.22，RicePilaf 77e12db，Dash 3.2.0，pandas 1.5.1 | 16 | 82 | 3 |
-| **总计** | **10 个命名环境** | **178** | **1,223** | **22** |
-
-按环境计有 178 条直接声明，按名称去重为 112 种。锁文件按归档去重为 707 个构建，含 conda-forge 667 个、Bioconda 18 个及项目专用包 22 个。Pixi 另生成空的 default。构建用的四个小工作区不参加日常分析。
-
-## 2　在已安装目录做一项检查
-
-从已完整安装的项目根目录开始。下文每条命令单独执行。检查失败时先核对提示，不能靠重新求解、覆盖文件或修改 `.pixi` 修复。
+## 日常使用
 
 ```bash
-cd 01_software
-pixi="$HOME/.pixi/bin/pixi"
+cd /path/to/rice-gwas
+source ./activate.sh
+snakemake --version
 ```
 
-**日常检查**可把环境名换为上表任一名字。命令使用已安装环境，避免继承用户库和外部分析环境。
+在 Bash 中，这三行进入项目、激活工作流并显示版本。查看 BPEA 时从同一个项目根目录运行
 
 ```bash
-"$pixi" run --as-is --offline --no-config --clean-env -e genotype check
+bash 01_software/run_env.sh gwas bpea --version
 ```
 
-**锁和来源**分开检查。首条核对清单与 Pixi 锁，第二条核实实际环境的名称、版本、构建、来源与登记值。
+应显示 `bpea 0.1.0`。它是 gwas 环境的一项直接依赖。安装完成不会启动任何分析，`06P` 默认关闭。
+
+| 目录或文件 | 用途 |
+|---|---|
+| `bin/pixi`、`pixi.toml`、`pixi.lock.in` | Pixi 0.82.0、10 个环境和可迁移的锁模板 |
+| [软件清单.tsv](软件清单.tsv) | 179 项直接依赖的版本、构建号和用途。安装记录按环境合计 1,224 条 |
+| `run_env.sh` | 内部调用时由 Pixi 重新设置线程数和 Python 禁写缓存选项。只影响当前子进程 |
+| `packages/` | 离线安装用的 685 个公共包和 23 个项目包。各环境共用归档 |
+| `.pixi/envs/`、`pixi.lock` | 当前安装的程序和已定位的锁。Pixi 还会创建空的 default |
+| [recipes](recipes/README.md) | 原件和独立重建方法。BPEA 自带运行时、许可证、样例均随包保留 |
+| `checks/` | 软件启动、完整性检查和独立模拟用例 |
+
+03A 借用 gapit 的 GCC 和 genotype 的 HTSlib。05I 使用 BCFtools 与 rMVP，05J 使用 PLINK 与 EMMAX。所有调用都来自本版 01。原版 01 和原项目另行保留。
+
+## 在新目录离线恢复
+
+在兼容的 Linux x86-64 计算节点执行，需 glibc 2.28 或兼容版本、系统 Python 3、Bash、GNU tar、gzip 和 ldd。建议预留 30 GiB。每步完成后再执行下一步。
+
+**1　解压。** 从安装包所在目录运行，使用新路径，已有目录即停。
 
 ```bash
-"$pixi" lock --offline --no-config --check
+mkdir "$HOME/rice_01_demo" && tar -xzf rice_gwas_01_v5_0_0_m1r2.tar.gz --keep-old-files -C "$HOME/rice_01_demo"
 ```
+
+**2　定位。** 根据新目录生成本机锁文件，预期找到 708 个归档。
 
 ```bash
-"$pixi" run --as-is --offline --no-config --clean-env -e analysis python -I -B checks/verify_lock.py
+cd "$HOME/rice_01_demo/01_software" && /usr/bin/python3 -B place_lock.py --offline
 ```
 
-**发布与迁移**时再执行完整性检查。核对本地包、所有登记文件的实际内容、权限范围内的链接、额外文件和指定动态库。一次读取约 8.66 GB 安装内容，另读本地包和目录记录。运行环境下读 22 份专用归档，离线恢复时读 707 份。Pixi 的 `conda-meta`、`CACHEDIR.TAG` 属于管理文件。该检查用于发现损坏和误用，未提供第三方数字签名认证。
+**3　安装。** 使用本包的 Pixi。按锁离线安装，禁止与缓存共享硬链接。
 
 ```bash
-"$pixi" run --as-is --offline --no-config --clean-env -e analysis python -I -B checks/check_integrity.py
+./bin/pixi install --all --locked --offline --no-config --no-hard-links
 ```
 
-## 3　首次恢复到空位置
-
-适用已验证的 Linux x86-64 平台。锁的目标为 linux-64、glibc 2.28、Linux 4.18。准备 Pixi **0.82.0**、系统 Python 3.6.8 或兼容版本用于首次定位、tar、系统 Shell 和基础系统库。完整性检查使用系统 ldd，资源验收还用到 /usr/bin/time、Slurm 客户端及 Linux 进程信息。Pixi 自身及这些平台工具不参与统计求解。R 自带逻辑还会查询 /usr/bin/which 获取 uname。未使用其他环境的分析程序。
-
-以下示例仅适用于另行取得完整离线包的使用者。将归档路径换成实际位置，在**新建的空目录**解包。路径建议简短且不用空格、冒号、井号或制表符。保留原归档。解包后进入所示目录。磁盘建议预留至少 25 GiB，包含安装、安装缓存和临时空间。本次节点恢复测试采用了更保守的 45,000,000 KiB 临时空间门槛。
+**4　保护 workflow。** 禁止在该环境的 Python 源码及缓存目录中新增或替换缓存。仅适用于本目录的独立安装。日常入口、测试及子进程也禁写字节码。需要升级时在新目录构建。
 
 ```bash
-tar --keep-old-files --no-same-owner -xzf /path/to/rice_gwas_v2_0_2_offline.tar.gz
-cd rice_gwas_v2_0_2/01_software
-pixi="$HOME/.pixi/bin/pixi"
-"$pixi" --version
+.pixi/envs/workflow/bin/python -I -B protect_workflow.py
 ```
 
-**离线恢复**首先只生成与新位置对应的锁。定位器检查归档存在、非空、位于本项目内且未穿过外链。文件实际内容由 Pixi 和发布检查核验。已有锁或环境时拒绝运行。
+**5　验收。** 在 01 目录分别执行，先查软件能否启动，再逐项检查归档、安装文件、内部链接和动态库。末行分别应为 `PASS 01 basic` 和 `PASS 01 full`。完整检查仍会拒绝未登记或内容不同的缓存。
 
 ```bash
-/usr/bin/python3 -B place_lock.py --offline
+bash checks/accept.sh basic
+bash checks/accept.sh full
 ```
+
+## 可选的模拟验收
+
+在计算节点从已安装的 01 目录运行。每次只选一组，建议按组申请 2 核和 8 GiB 内存。输出位置必须不存在。模拟脚本自己生成数据，不能用来处理真实材料。
+
+| 命令 | 检查内容 |
+|---|---|
+| `bash checks/simulate.sh A "$HOME/rice_test_A"` | 96 份模拟材料、2 条染色体，核对文件格式、8 种模型或设置的主信号和图表 |
+| `bash checks/simulate.sh B "$HOME/rice_test_B"` | 83 份模拟材料、3 条染色体，倒序样本，检查编号 009 与 9 是否仍可区分 |
+| `bash checks/simulate.sh limits "$HOME/rice_test_limits"` | BPEA 正常、临界、空结果、错误输入，以及缺包、损坏、索引、错误传递、模拟注释、奇异模型和不收敛处理 |
+
+A 和 B 应分别输出 `PASS 01 simulation A` 与 `PASS 01 simulation B`，limits 应输出 `PASS 01 limits`。边界组故意触发一条失败规则和不收敛示例。判断成功需同时检查最后的 PASS 与退出码 0。未通过时保留输出，换一个新目录复验。
+
+单独验收 BPEA 时，从 01 目录执行下面一行。首组使用发行包自带的模拟数据，第二组用 50 份模拟材料及倒序标记表。另测无信号和缺失输入。
 
 ```bash
-"$pixi" lock --check --no-config --offline
+.pixi/envs/analysis/bin/python -I -B checks/sim/bpea.py "$HOME/rice_test_bpea"
 ```
 
-```bash
-"$pixi" install --all --locked --no-hard-links --offline --no-config --concurrent-downloads 4
-```
-
-**允许联网的恢复**可使用同一份新解包的目录。在首次定位命令中去掉 `--offline`，将保留上游公共包 URL。在安装命令中也去掉 `--offline`。两种模式各做一次定位，不能在同一个安装位置混用。安装完成后分别执行第 2 节的核验。
-
-正式环境保留软件包自身需要的内部软链接。禁止与缓存或旧项目共享运行文件的硬链接。各机器必须重新定位并安装，不能把 `.pixi` 或机器专属的 `pixi.lock` 从旧路径直接搬来。复用单独的模板 [pixi.lock.in](pixi.lock.in)。`--as-is` 用于运行已验收环境，本身不代替版本与内容核对。
-
-## 4　关键软件交接
-
-- **变异格式**用 genotype 中的 BCFtools 1.19 写 BCF，进程成功结束后用独立的 `bcftools index -c` 建 CSI。VCF 用 bgzip 与 tabix。analysis 的 pysam 内含 HTSlib 1.21，仅用于独立读回。核对样本顺序、首中末记录、GT、相位、DP、GQ。
-- **PLINK** 的 1.90b4.6 用于 LD 兼容和格式检查，1.90b7.2 用于常规 GWAS 模型输入和条件分析。两版同用 `--keep-allele-order`。交接时按文本 ID、顺序、REF、ALT 和剂量核对。不要按名称从用户 PATH 猜测版本。
-- **图形**由 genotype 输出原生 SVG。完整工程使用 analysis 环境中的 `render_ld.py` 单独导出 PNG 和 PDF。该渲染脚本未随 01 模块发布。两环境各自保留所需的 zlib。兼容选项也显式指向同一 Pixi 渲染器。字体取自 Matplotlib 的 DejaVu，缓存私有。统计图禁用系统字体查找。中文及特殊字体需另验字形。
-- **EMMAX** 使用 `gwas` 内的正式入口，先执行 `emmax-intel64 --help` 或 `emmax-kin-intel64 --help` 了解适用参数。仅验收本项目 PLINK 12 编码的 TPED、TFAM、表型、可选协变量和同序方阵。本体仍是原发行程序。只预检 TPED 首行，不能替代完整交接，也无法从无行名矩阵中独自辨认行序。非零退出要传回调用者。
-- **R 模型**使用 `Rscript --vanilla` 和 [r_libs.sh](r_libs.sh)。三个 R 环境彼此独立。后续表型模块优先验证 rmvp 的 lme4，gapit 环境只保留配套模型及兼容验证。同一批次固定一个计算版本。
-- **RicePilaf** 软件归 Pixi 管理。MSU7 数据需另备，完整工程的相对路径为 `../references/MSU7/ricepilaf/static/app_data/`。只启用时在参考交接比对一次约 417 MiB 的注释数据库。随后独立核实区间基因与评分完整性，缓存放在单个任务临时目录。只有关闭时返回 DISABLED。未验证替换其他组装的可用性。
-- **资源**按本机调度设置分配。原验收平台每作业最多 12 核，调度分配更小时按实际配额。各环境的 OMP、OpenBLAS、MKL、BLIS 和 NumExpr 默认 1，优先在任务间并行。BCFtools 额外压缩线程还需为主线程留位。PLINK 提醒其部分 BLAS 计算可能忽略命令行线程限制。以实际 CPU 绑定、作业内存和每个任务的工作目录为边界。未用真实规模做吞吐量调优。
+本包含原用户持有的第三方程序和许可文件，限内部恢复使用。不要把完整包、二进制、源码原件或数据上传到公开仓库。

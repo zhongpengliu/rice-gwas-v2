@@ -13,6 +13,10 @@ case "$1" in
     *) echo "请选择 Rcpp、BH、ncvreg、coin、bigmemory 或 abess" >&2; exit 2 ;;
 esac
 test -s "sources/$source_file"
+# R 的启动脚本固定执行 sh。优先使用本包的 R、编译器和命令，仅以系统 /bin 提供 POSIX sh。
+test -x /bin/sh
+test -x "$PWD/rbuild/.pixi/envs/default/bin/R"
+export PATH="$PWD/rbuild/.pixi/envs/default/bin:/bin"
 export R_LIBS_USER="$PWD/compiled-Rcpp:$PWD/compiled-BH"
 if [[ "$1" == bigmemory || "$1" == abess ]]; then
     Rscript --vanilla -e 'stopifnot(as.character(packageVersion("Rcpp"))=="1.1.2")'

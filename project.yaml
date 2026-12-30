@@ -1,4 +1,0 @@
-# 安装时替换为三条真实绝对路径。每行一个字段，不使用引号。
-data_root: /path/to/rice_data
-pixi: /path/to/.pixi/bin/pixi
-software_manifest: /path/to/installed/01_software/pixi.toml

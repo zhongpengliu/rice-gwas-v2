@@ -6,7 +6,7 @@ test "$CONDA_PREFIX" = "$PWD/.pixi/envs/$env_name"
 test "$OMP_NUM_THREADS:$OPENBLAS_NUM_THREADS:$MKL_NUM_THREADS:$BLIS_NUM_THREADS:$NUMEXPR_NUM_THREADS" = 1:1:1:1:1
 case "$env_name" in
   genotype) programs="bcftools bgzip tabix plink admixture PopLDdecay LDBlockShow ShowLDSVG perl" ;;
-  gwas) programs="plink gemma magma emmax-kin-intel64 emmax-intel64" ;;
+  gwas) programs="plink gemma magma bpea emmax-kin-intel64 emmax-intel64" ;;
   annotation) programs="snpEff java bcftools bgzip tabix" ;;
   *) echo "未知环境 $env_name" >&2; exit 2 ;;
 esac
@@ -40,6 +40,7 @@ case "$env_name" in
     test "$OMP_NUM_THREADS:$OPENBLAS_NUM_THREADS:$MKL_NUM_THREADS" = 1:1:1
     plink --version | grep -F 'v1.90b7.2 '
     gemma -h 2>&1 | grep -F 'GEMMA 0.98.5'
+    bpea --version | grep -Fx 'bpea 0.1.0'
     magma --version 2>&1 | grep -F 'MAGMA version: v1.10 '
     # 只测试新的参数入口和加载器。有效输入的数值核对另行执行。
     d="$CONDA_PREFIX/libexec/emmax"

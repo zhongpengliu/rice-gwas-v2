@@ -1,12 +1,12 @@
 # 本机安装和软件构建产物。保留四个构建工作区的独立锁。
-.pixi/
+.pixi
 __pycache__/
 *.py[cod]
 .DS_Store
 .env
 .env.*
 /01_software/pixi.lock
-/01_software/packages/
+/01_software/packages
 /01_software/recipes/compiled-*/
 /01_software/recipes/channel/
 /01_software/recipes/inputs/
@@ -42,3 +42,9 @@ project.local.yaml
 *.fa
 *.tbi
 *.csi
+/01_software/bin
+/01_software/recipes/toolchain/
+/.snakemake/
+/project.yaml
+/logs/
+/slurm-*.out

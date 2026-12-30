@@ -1,0 +1,200 @@
+data_root: /path/to/rice_gwas_data
+reference: Demo
+panel: Synthetic
+study: Trial
+run: r1
+
+# 只改指定步骤的批次时，取消下一行注释并填写新的编号。
+# runs: {03D: r2, 03E: r2}
+
+# 03 的比例用 0 到 1 表示，0.10 表示 10%。
+genotype_qc:
+  # 03A 只判断分型。DP、GQ 取每个样本的 FORMAT，等于下限也保留。
+  population_type: selfing_diploid
+  calls:
+    min_dp: 3
+    min_gq: 10
+    missing_quality: mask
+    half_missing_gt: mask
+    filter_pass_only: true  # false 也接受未判定的点号。明确失败的记录始终排除。
+    biallelic_snp_only: true
+
+  # 03B 只评估样本。以下比例用 0 到 1 表示，位点集仅供诊断。
+  core:
+    max_missing: 0.10
+    min_maf: 0.05
+    max_group_missing: 0.20
+    low_background_max_het: 0.05
+
+  samples:
+    warning_missing: 0.10
+    hold_missing: 0.20
+    review_chr_missing: 0.20
+    min_chr_sites: 100  # 整条染色体无分型时，低于此数只复核，不单凭这一条建议暂缓
+    hold_heterozygosity: 0.40
+    review_background_het: 0.30
+    group_mad_multiplier: 3
+    min_group_samples: 20
+    diagnostic_dp: 10
+    diagnostic_gq: 30
+
+  identity:
+    max_group_missing: 0.10
+    max_group_het: 0.10
+    ld_window: 50
+    ld_step: 10
+    ld_r2: 0.20
+    min_shared_snps: 10000
+    min_shared_fraction: 0.80
+    review_concordance: 0.995
+    priority_concordance: 0.999
+
+  # 03C 选择材料。使用 03B 原批次的质量建议和相似证据。
+  selection:
+    quality:
+      hold_on_03b_hold: true
+      warning_action: keep         # keep 或 hold
+      review_action: keep_flagged  # keep_flagged 或 hold
+    similarity:
+      required_scopes: [LD, Core, Shared]
+      required_evidence: PRIORITY
+      require_all_pairs: true
+      representative_count: 1
+      nonrepresentative_action: hold
+      incomplete_group_action: review  # review 保留并标记，也可设为 hold
+    representative:
+      ranking:
+        - Core_Missing: asc
+        - High_Quality_Called: desc
+        - Shared_Missing: asc
+        - Low_Background_Het: asc
+        - Sample_ID: asc
+    manual:
+      allow_evidence: true
+      require_reason: true
+
+  # 03D 选择位点。只在 03C 保留名单中重算，等于阈值可保留。
+  sites:
+    max_missing: 0.10
+    max_group_missing: 0.20     # null 表示不按亚群缺失率筛选
+    min_group_samples: 20       # 未登记和人数不足的组只参与全体统计
+    min_maf: 0.05
+    min_homozygotes: 3          # REF 纯合与 ALT 纯合各至少 3 份
+    max_heterozygosity: 0.10
+    # 只变动一项，其余保持主方案。仅统计数量。
+    sensitivity:
+      max_missing: [0.05, 0.10, 0.20]
+      min_maf: [0.01, 0.05]
+      max_heterozygosity: [0.05, 0.10, 0.20]
+      max_group_missing: [0.10, 0.20, null]
+
+  # 03E 沿用已完成的名单和位点，不再设置筛选标准。
+
+# 04 只改变分析副本。所有比例为 0 到 1，按原始计数判断。
+phenotype_qc:
+  values:
+    # 留空时读取研究目录的 trait_plan.tsv。没有设计表则输出待填写模板。
+    plan: null
+    zero_policy: review         # keep / missing / review
+    invalid_value: mask
+    imputation: none
+  columns:
+    use_groups: false            # 读取 02D 的亚群。独立表型项目可改成 false
+    max_missing: 0.25
+    min_samples: 50
+    min_unique: 20
+    outlier_mad_z: 3.5
+    review_group_r2: 0.15
+    review_group_missing_gap: 0.20
+    min_serial_run: 5           # 连续递增或与登记序号相同
+  multi_environment:
+    min_environments: 2
+    min_coverage: 0.70
+    min_repeat_fraction: 0.50
+    min_overlap: 30
+    review_correlation: 0.15
+    review_constant_offset: 0.95
+    review_h2: 0.50
+  export:
+    use_panel: false             # 只读 03E 的样本名单统计覆盖，不裁剪表型
+    primary_only: true
+    export_sensitivity: true
+
+# 05 使用已验收的 03E。enabled 仅控制运行整个模块时是否加入可选步骤。
+population_structure:
+  pruning:
+    window: 50                 # SNP 个数
+    step: 10
+    r2: 0.20
+  pca:
+    components: 10             # 保存的上限，按样本数及有效秩缩减
+  kinship:
+    method: standardized       # GEMMA -gk 2
+    markers: full              # 完整 03E
+  ancestry:
+    enabled: false
+    k_min: 1
+    k_max: 10
+    cv: 5
+    seeds: [2026, 2027, 2028]
+    min_ancestry: 0.60
+  ld_decay:
+    enabled: false
+    max_distance_kb: 500
+    bin_kb: 1
+    by_group: true
+    reference_r2: 0.20         # 首个下降到该值的有观测区间，仅作描述
+    min_maf: 0.005             # PopLDdecay 3.42 原默认值，全体及亚群分别统计
+    max_het: 0.88
+    max_missing: 0.25
+  hd_panel:     {enabled: false, window: 100, step: 50, r2: 0.30}
+  sparse_panel: {enabled: false, window: 100, step: 50, r2: 0.10, max_snps: 30000, seed: 2026}
+  meff:         {enabled: false, window: 50, step: 10, r2: 0.50}
+  rmvp_shared:  {enabled: false}
+  emmax_shared: {enabled: false}
+
+# 02E 在参考目录内独立登记。默认输入模块只运行 02A–02D。
+annotations: {enabled: false, manifest: annotations.yaml}
+
+# 06 默认 A–C。扩展步骤均可单独选择，面板剪枝参数只在 05 定义。
+gwas:
+  design:
+    role: PRIMARY             # PRIMARY 或 SENSITIVITY，各用独立批次
+    traits: []                # 空列表选该角色全部性状，或填写 [Height, Yield]
+    pcs: 4                    # 前几个主成分，0 表示仅截距
+    min_observed: 30          # 每个性状与面板配对后的最低非缺失数
+    alpha: 0.05               # 校正分母固定为全部面板位点和同角色全部候选性状
+  scan:
+    max_missing: 0.25         # 每个性状实际有效材料中重新计算
+    min_maf: 0.01
+  report:
+    flank_bp: 100000          # 仅供归并相邻显著位点，不定义因果区间
+    merge_gap_bp: 200000
+  emmax: {enabled: false, sxx_check: false}
+  conditional:
+    enabled: false
+    window_bp: 500000         # 围绕显著区域的主位点，左右各取此长度
+  loco: {enabled: false}
+  groups: {enabled: false, pcs: 2, min_samples: 30}
+  multilocus: {markers: dense, seed: 2026}
+  blink: {enabled: false}
+  mlmm: {enabled: false, max_steps: 10}
+  pcs: {enabled: false, counts: [0, 2, 4, 6, 8, 10]}
+  rmvp_mlm: {enabled: false}
+  emmax_k: {enabled: false}
+  farmcpu: {enabled: false, genotype_source: panel}
+  blupmrmlm: {enabled: false}
+  remmax:
+    enabled: false
+    imputation: frequency   # 实测基因型频率抽样，mode 为众数。只填一次
+    seed: 2026              # 填补与位点对抽样使用独立的随机序列
+    max_iter: 500           # 总上限 200/500/1000/2000。前 200 轮使用原生初值
+  bpea: {enabled: false, source_model: rmvp_mlm, p1: 0.00001}
+
+# 最小示例沿用主检验，汇总已有证据。完整模式和可选步骤参见 07_post_gwas/README.md。
+post_gwas:
+  magma: {enabled: false, upstream_bp: 2000, downstream_bp: 1000}
+  consensus: {enabled: true, grading: summary, direct_r2: 0.60}
+  finemap: {enabled: false, effects: 5, coverage: 0.95, purity: 0.50}
+  haplotype: {site_max_missing: 0.10, site_max_het: 0.10}
+  correction: {source_runs: []}
